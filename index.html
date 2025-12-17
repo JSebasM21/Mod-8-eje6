@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⏰ Chronos Pro | Reloj Digital Avanzado</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div class="background-animation"></div>
+    
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- Encabezado -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-clock"></i>
+                <h1>Chronos<span>Pro</span></h1>
+            </div>
+            <p class="subtitle">Reloj digital con estadísticas en tiempo real</p>
+        </header>
+        
+        <!-- Panel principal del reloj -->
+        <main class="clock-container">
+            <!-- Saludo personalizado -->
+            <div class="greeting-container">
+                <div class="greeting-icon">
+                    <i class="fas fa-sun" id="greetingIcon"></i>
+                </div>
+                <div class="greeting-text" id="greeting">
+                    <span class="greeting-time">Buenos días</span>
+                    <span class="greeting-name" id="greetingName"></span>
+                </div>
+            </div>
+            
+            <!-- Display del tiempo -->
+            <div class="time-display">
+                <div class="time-digits">
+                    <div class="digit-group hours" id="hours">00</div>
+                    <div class="separator">:</div>
+                    <div class="digit-group minutes" id="minutes">00</div>
+                    <div class="separator">:</div>
+                    <div class="digit-group seconds" id="seconds">00</div>
+                </div>
+                <div class="time-period" id="period">AM</div>
+            </div>
+            
+            <!-- Fecha -->
+            <div class="date-container">
+                <div class="date-display" id="date">
+                    <i class="far fa-calendar"></i>
+                    <span>Lunes, 1 de Enero de 2024</span>
+                </div>
+                <div class="timezone-display">
+                    <i class="fas fa-globe-americas"></i>
+                    <span id="timezone">UTC-5</span>
+                </div>
+            </div>
+            
+            <!-- Controles -->
+            <div class="controls-panel">
+                <button class="control-btn" id="formatToggle">
+                    <i class="far fa-clock"></i>
+                    <span id="formatText">Cambiar a 24h</span>
+                </button>
+                
+                <button class="control-btn" id="themeToggle">
+                    <i class="far fa-moon"></i>
+                    <span>Modo Oscuro</span>
+                </button>
+                
+                <button class="control-btn" id="fullscreenToggle">
+                    <i class="fas fa-expand"></i>
+                    <span>Pantalla Completa</span>
+                </button>
+            </div>
+        </main>
+        
+        <!-- Panel de estadísticas -->
+        <section class="stats-section">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line"></i> Estadísticas en Tiempo Real</h2>
+                <div class="live-badge">
+                    <div class="live-dot"></div>
+                    <span>EN VIVO</span>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <i class="far fa-calendar-check"></i>
+                        <h3>Día del Año</h3>
+                    </div>
+                    <div class="stat-value" id="dayOfYear">001</div>
+                    <div class="stat-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="yearProgress"></div>
+                        </div>
+                        <span class="progress-text" id="yearProgressText">0%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <i class="far fa-calendar-alt"></i>
+                        <h3>Semana del Año</h3>
+                    </div>
+                    <div class="stat-value" id="weekNumber">01</div>
+                    <div class="stat-subtitle">Semana actual</div>
+                    <div class="stat-trend">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>En progreso</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <i class="far fa-clock"></i>
+                        <h3>Segundos Hoy</h3>
+                    </div>
+                    <div class="stat-value" id="secondsToday">0</div>
+                    <div class="stat-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="dayProgress"></div>
+                        </div>
+                        <span class="progress-text" id="dayProgressText">0%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <i class="fas fa-hourglass-half"></i>
+                        <h3>Tiempo Restante</h3>
+                    </div>
+                    <div class="stat-value" id="timeRemaining">23:59:59</div>
+                    <div class="stat-subtitle">Hasta medianoche</div>
+                    <div class="countdown">
+                        <i class="fas fa-hourglass-end"></i>
+                        <span>Contando...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Información adicional -->
+        <section class="info-section">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Recordatorios</h3>
+                        <p>Próximo evento en <strong id="nextEvent">2 horas</strong></p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Cronómetro</h3>
+                        <p><span id="stopwatch">00:00:00</span> desde inicio</p>
+                    </div>
+                    <button class="info-btn" id="resetStopwatch">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-calendar-plus"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Eventos Hoy</h3>
+                        <p><span id="eventsToday">0</span> eventos programados</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pie de página -->
+        <footer class="app-footer">
+            <p>
+                <i class="fas fa-heart"></i> 
+                Hecho con 
+                <span class="highlight">Chronos Pro</span> 
+                • Actualizado en tiempo real
+            </p>
+            <div class="footer-links">
+                <button class="footer-btn" id="settingsBtn">
+                    <i class="fas fa-cog"></i> Configuración
+                </button>
+                <button class="footer-btn" id="aboutBtn">
+                    <i class="fas fa-info-circle"></i> Acerca de
+                </button>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Modal de configuración -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> Configuración</h3>
+                <button class="modal-close" id="closeSettings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label for="userName">
+                        <i class="fas fa-user"></i>
+                        Tu Nombre
+                    </label>
+                    <input type="text" id="userName" placeholder="Ingresa tu nombre">
+                </div>
+                
+                <div class="setting-group">
+                    <label>
+                        <i class="fas fa-palette"></i>
+                        Color del Reloj
+                    </label>
+                    <div class="color-picker">
+                        <button class="color-option" data-color="#3b82f6"></button>
+                        <button class="color-option" data-color="#10b981"></button>
+                        <button class="color-option" data-color="#f59e0b"></button>
+                        <button class="color-option" data-color="#ef4444"></button>
+                        <button class="color-option" data-color="#8b5cf6"></button>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <label>
+                        <i class="fas fa-bell"></i>
+                        Sonidos
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="soundToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn" id="saveSettings">
+                    <i class="fas fa-save"></i> Guardar Cambios
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notificaciones -->
+    <div class="notification-container" id="notificationContainer"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
